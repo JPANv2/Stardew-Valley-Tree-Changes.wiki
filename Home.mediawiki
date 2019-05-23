@@ -1,0 +1,84 @@
+This page documents the config structure for Tree Changes.
+
+== "treeParameters" block ==
+This block contains the changes to the tree growth cycle / daily updates
+
+=== "treeGrowthChance" ===
+Type: real number (double)
+
+The chance a tree has of growing a stage every new day.
+
+=== "treeSpreadChance" ===
+Type: real number (double)
+
+The chance a tree has of planting a seed somewhere near every new day.
+=== "treeHasSeedChance" === 
+Type: real number (double)
+
+The chance a tree drops a seed (item) if shaken every day.
+
+== "seedChanges" list ==
+This mod allows you to change the item that falls down a tree when shaken. Trees are identified by the seed they drop, not their tree index, so there are two entries for Maple tree (one maple seed and another Hazelnut).
+
+While replace will be used through this section, note that it is possible (and the default) to have multiple items, including the original seed, drop from the same tree shake.
+
+This only replaces regular trees. Shaking Fruit trees will not be changed by this code.
+
+=== "seedIndex" ===
+The index of the seed to replace. Assuming vanilla only, the useful values are:
+
+* -1000 : replace any seed,
+* 88 : coconut
+* 309 : oak acorn
+* 310 : maple
+* 311 : pine cone
+* 408 : hazelnut (still maple)
+
+=== "replaceOldSeed" ===
+Type: boolean
+
+If the entry, if it spawns an item, should prevent any more items from spawning from that tree. This means that any entry defined after this one will not have a chance to spawn, neither will the default seed.
+
+Default false.
+
+=== "seedChances" list ===
+The spawns that will replace the seed. Each item is its own section, containg an item identifier, a chance to drop, a min/max count of items to spawn and changes made to both chance and Min/max count by available player professions.
+
+==== Object Index fields "seedIndex" and "seedName"====
+Determines the object you are referring to. If Index == -1000, the Name is used to try and find a JsonAssets Object with that Display name, and if it exists, use it as the object in question. 
+
+=== "seedChance" ===
+Type: real number (double)
+
+The chance this object will spawn.
+
+=== "minSeed"and "maxSeed" ===
+Type: whole number (32 bit Integer)
+
+The minimum and maximum count for the spawned object.
+
+=== "professionChanges" list ===
+This is a list of changes to either chance or min/max spawned item count based on an existing profession.
+
+==== "profession" ====
+Type: whole number (32 bit Integer)
+The ID of the profession you wish the player to have
+
+==== "affectsCount" ====
+Type: boolean
+
+If the profession change will affect Min/Max items (true) or chance (false). Defaults to false.
+
+==== "professionChange" ====
+Type: real number (double)
+
+The change it will apply to the base chance or Min/Max count. In the case of Count, the random number will be rounded at the end, so adding 0.5 to a number will give it another chance of being a different number.
+
+==== "professionOperation" ====
+Type: special string
+
+This field only accepts "+", "-", "*" and "/" as valid input on chance changes or those strings prefixed by "min" and "max" (ex: Max+) for changing the Min/max count values.
+
+This will change the Min/max count or chance by to  <original value> = <original value> <operation> "professionChange".
+
+Using "+", "-", "*" and "/" on Min/Max count changes will change both Min and Max count.
