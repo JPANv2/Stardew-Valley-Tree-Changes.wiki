@@ -57,6 +57,13 @@ Type: whole number (32 bit Integer)
 
 The minimum and maximum count for the spawned object.
 
+=== "prioritizedListOfChanges" list ===
+List of changes based on any of the previously declared types of changes (Profession, skill, time and weather). Can have multiple entries, which will be executed from the first to last, Profession to weather. For instance, If you wish to have a Skill determine if an item should spawn, and a profession affecting the chance if it does, you would have an entry like this :
+"prioritizedListOfChanges": [{"skillChanges": [{skill change here}]},
+{"professionChanges": [{profession change here}]}]
+
+
+
 === "professionChanges" list ===
 This is a list of changes to either chance or min/max spawned item count based on an existing profession.
 
@@ -80,5 +87,123 @@ Type: special string
 This field only accepts "+", "-", "*" and "/" as valid input on chance changes or those strings prefixed by "min" and "max" (ex: Max+) for changing the Min/max count values.
 
 This will change the Min/max count or chance by to  <original value> = <original value> <operation> "professionChange".
+
+Using "+", "-", "*" and "/" on Min/Max count changes will change both Min and Max count.
+
+=== "skillChanges" list ==
+
+In this list, you can specify a skill level range for your changes to take place.
+
+==== "skill" ====
+The id of this skill. It takes the name of the skill in question, which are, for vanilla skills:
+"0", "farming" or "Farming" - Farming level;
+"1", "fishing" or "Fishing" - Fishing level;
+"2","foraging" or "Foraging"- Foraging level;
+"3", "mining" or "Mining"- Mining level;
+"4", "combat" or "Combat": - CombatLevel; 
+"6", "luck" or "Luck": - Luck level (usually 0 on a normal game, but can be bigger with the Luck Skill mod.
+
+For Modded Skills added by way of SpaceCore, the name is defined by the creator. For example, Cooking by the Cooking skill mod is named "spacechase0.Cooking".
+
+==== "minSkillLevel" and "maxSkillLevel" ====
+Determines the level range for the skill change to take place. minimum = -1 means the skill level has no minimum requirement. max = -1 means no maximum level. so 
+"minSkillLevel": 5,
+"maxSkillLevel": -1,
+means from level 5 onwards
+
+==== "affectsCount" ====
+Type: boolean
+
+If the skill change will affect Min/Max items (true) or chance (false). Defaults to false.
+
+==== "change" ====
+Type: real number (double)
+
+The change it will apply to the base chance or Min/Max count. In the case of Count, the random number will be rounded at the end, so adding 0.5 to a number will give it another chance of being a different number.
+
+==== "operation" ====
+Type: special string
+
+This field only accepts "+", "-", "*" and "/" as valid input on chance changes or those strings prefixed by "min" and "max" (ex: Max+) for changing the Min/max count values.
+
+This will change the Min/max count or chance by to  <original value> = <original value> <operation> "change".
+
+Using "+", "-", "*" and "/" on Min/Max count changes will change both Min and Max count.
+
+=== "timeChanges" list===
+This list allows you to change chance/count based on current time, from minutes to years.
+
+==== "minMinute" and "maxMinute" ====
+The time, in StardewValley's internal format this change will occur.
+In this game, time is stored as Hour*100+minute, which means 6am is 600, and 1:30pm is 1330.
+
+==== "minDay" and "maxDay" ====
+The days in which this change should take place. 0 is spring 1, 28 is summer 1, 56 is fall 1, 84 is winter 1.
+For making seasonal changes, use this field with minDay = 1 of the season and maxDay = 28th of the season. The ranges are:
+"minDay":0, "maxDay": 27 - Spring
+"minDay":28, "maxDay": 55 - Summer
+"minDay":56, "maxDay": 83 - Fall
+"minDay":84, "maxDay": -1 - Winter
+
+==== "minYear" and "maxYear" ====
+The year range this change will happen. maxYear = -1 means all years coming.
+
+==== "affectsCount" ====
+Type: boolean
+
+If the time change will affect Min/Max items (true) or chance (false). Defaults to false.
+
+==== "change" ====
+Type: real number (double)
+
+The change it will apply to the base chance or Min/Max count. In the case of Count, the random number will be rounded at the end, so adding 0.5 to a number will give it another chance of being a different number.
+
+==== "operation" ====
+Type: special string
+
+This field only accepts "+", "-", "*" and "/" as valid input on chance changes or those strings prefixed by "min" and "max" (ex: Max+) for changing the Min/max count values.
+
+This will change the Min/max count or chance by to  <original value> = <original value> <operation> "change".
+
+Using "+", "-", "*" and "/" on Min/Max count changes will change both Min and Max count.
+
+
+=== "weatherChanges" list === 
+Changes the count or chance of something based of the current or tomorrow's weather.
+
+==== "weather" ====
+The weather this change is valid for. Can be:
+
+"wedding","Wedding": Your wedding day;
+"festival", "Festival": Festival day (the ones marked with a Flag in the calendar)
+"sunny", "Sunny": Sunny day;
+"spring_windy","Spring_windy","spring_Windy","Spring_Windy","springWindy","SpringWindy": Windy day in spring (petals floating)
+"rain","Rain","Raining","raining": rainy day
+"storm","Storm","stormy","Stormy","lightning","Lightning": summer storm day, with lightning
+"fall_windy","Fall_windy","fall_Windy","Fall_Windy","fallWindy","FallWindy": Windy day in fall (leaves floating)
+"Snow","snow","Snowy","snowy","Snowing","snowing": Snowy day
+"windy","Windy": Any windy day (both spring and fall ones included)
+
+==== "tomorrow" ====
+Type: boolean
+
+If the weather to be counted is the day's or the coming day weather. Defaults to false (current day weather). 
+
+==== "affectsCount" ====
+Type: boolean
+
+If the weather change will affect Min/Max items (true) or chance (false). Defaults to false.
+
+==== "change" ====
+Type: real number (double)
+
+The change it will apply to the base chance or Min/Max count. In the case of Count, the random number will be rounded at the end, so adding 0.5 to a number will give it another chance of being a different number.
+
+==== "operation" ====
+Type: special string
+
+This field only accepts "+", "-", "*" and "/" as valid input on chance changes or those strings prefixed by "min" and "max" (ex: Max+) for changing the Min/max count values.
+
+This will change the Min/max count or chance by to  <original value> = <original value> <operation> "change".
 
 Using "+", "-", "*" and "/" on Min/Max count changes will change both Min and Max count.
