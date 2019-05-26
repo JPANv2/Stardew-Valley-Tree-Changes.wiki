@@ -140,9 +140,13 @@ In this game, time is stored as Hour*100+minute, which means 6am is 600, and 1:3
 ==== "minDay" and "maxDay" ====
 The days in which this change should take place. 0 is spring 1, 28 is summer 1, 56 is fall 1, 84 is winter 1.
 For making seasonal changes, use this field with minDay = 1 of the season and maxDay = 28th of the season. The ranges are:
+
 "minDay":0, "maxDay": 27 - Spring
+
 "minDay":28, "maxDay": 55 - Summer
+
 "minDay":56, "maxDay": 83 - Fall
+
 "minDay":84, "maxDay": -1 - Winter
 
 ==== "minYear" and "maxYear" ====
@@ -175,13 +179,22 @@ Changes the count or chance of something based of the current or tomorrow's weat
 The weather this change is valid for. Can be:
 
 "wedding","Wedding": Your wedding day;
+
 "festival", "Festival": Festival day (the ones marked with a Flag in the calendar)
+
 "sunny", "Sunny": Sunny day;
-"spring_windy","Spring_windy","spring_Windy","Spring_Windy","springWindy","SpringWindy": Windy day in spring (petals floating)
+
+"spring_windy","Spring_windy","spring_Windy","Spring_Windy","springWindy","SpringWindy": Windy day in spring (petals 
+floating)
+
 "rain","Rain","Raining","raining": rainy day
+
 "storm","Storm","stormy","Stormy","lightning","Lightning": summer storm day, with lightning
+
 "fall_windy","Fall_windy","fall_Windy","Fall_Windy","fallWindy","FallWindy": Windy day in fall (leaves floating)
+
 "Snow","snow","Snowy","snowy","Snowing","snowing": Snowy day
+
 "windy","Windy": Any windy day (both spring and fall ones included)
 
 ==== "tomorrow" ====
