@@ -90,7 +90,7 @@ This will change the Min/max count or chance by to  <original value> = <original
 
 Using "+", "-", "*" and "/" on Min/Max count changes will change both Min and Max count.
 
-=== "skillChanges" list ==
+=== "skillChanges" list ===
 
 In this list, you can specify a skill level range for your changes to take place.
 
